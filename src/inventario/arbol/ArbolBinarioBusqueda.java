@@ -53,7 +53,14 @@ public class ArbolBinarioBusqueda {
         }
         return insertarRecursivo(raiz, producto);
     }
-
+    /**
+     * Busca la posición correcta para insertar un producto en el árbol.
+     * Si la clave ya existe, no lo inserta.
+     *
+     * @param actual nodo que se está revisando
+     * @param producto producto que se quiere agregar
+     * @return true si se insertó o false si la clave ya existe
+     */
     private boolean insertarRecursivo(NodoArbol actual, Producto producto) {
         int comparacion = producto.getClave().compareTo(actual.getProducto().getClave());
         if (comparacion < 0) {
@@ -86,6 +93,13 @@ public class ArbolBinarioBusqueda {
         return buscarPorClaveRecursivo(raiz, clave);
     }
 
+    /**
+     * Busca un producto comparando su clave y avanzando por el árbol.
+     *
+     * @param actual nodo que se está revisando
+     * @param clave clave del producto que se busca
+     * @return producto encontrado o null si no existe
+     */
     private Producto buscarPorClaveRecursivo(NodoArbol actual, String clave) {
         if (actual == null) {
             return null;
@@ -137,6 +151,13 @@ public class ArbolBinarioBusqueda {
         return encontrados;
     }
 
+    /**
+     * Recorre el árbol y guarda los productos cuyo nombre contiene el texto buscado.
+     *
+     * @param actual nodo que se está revisando
+     * @param consulta texto del nombre que se desea buscar
+     * @param encontrados lista donde se guardan las coincidencias
+     */
     private void buscarPorNombreRecursivo(NodoArbol actual, String consulta,
             List<Producto> encontrados) {
         if (actual == null) {
@@ -173,6 +194,14 @@ public class ArbolBinarioBusqueda {
         return eliminarPorClave(clave);
     }
 
+    /**
+     * Busca y elimina un nodo del árbol según su clave.
+     * Considera si el nodo tiene cero, uno o dos hijos.
+     *
+     * @param actual nodo que se está revisando
+     * @param clave clave del producto que se desea eliminar
+     * @return raíz del subárbol después de eliminar el nodo
+     */
     private NodoArbol eliminarRecursivo(NodoArbol actual, String clave) {
         if (actual == null) {
             return null;
@@ -209,6 +238,13 @@ public class ArbolBinarioBusqueda {
         return productos;
     }
 
+    /**
+     * Recorre el árbol en orden: izquierda, nodo actual y derecha.
+     * Agrega los productos a una lista ordenada por clave.
+     *
+     * @param actual nodo que se está recorriendo
+     * @param productos lista donde se guardan los productos
+     */
     private void obtenerInOrdenRecursivo(NodoArbol actual, List<Producto> productos) {
         if (actual == null) {
             return;
@@ -230,6 +266,13 @@ public class ArbolBinarioBusqueda {
         return productos;
     }
 
+    /**
+     * Recorre el árbol en orden: nodo actual, izquierda y derecha.
+     * Agrega los productos encontrados a una lista.
+     *
+     * @param actual nodo que se está recorriendo
+     * @param productos lista donde se guardan los productos
+     */
     private void obtenerPreOrdenRecursivo(NodoArbol actual, List<Producto> productos) {
         if (actual == null) {
             return;
@@ -250,6 +293,13 @@ public class ArbolBinarioBusqueda {
         return productos;
     }
 
+    /**
+     * Recorre el árbol en orden: izquierda, derecha y nodo actual.
+     * Agrega los productos encontrados a una lista.
+     *
+     * @param actual nodo que se está recorriendo
+     * @param productos lista donde se guardan los productos
+     */
     private void obtenerPostOrdenRecursivo(NodoArbol actual, List<Producto> productos) {
         if (actual == null) {
             return;
@@ -308,6 +358,12 @@ public class ArbolBinarioBusqueda {
         return menor == null ? null : menor.getProducto();
     }
 
+    /**
+     * Busca el nodo con la clave más pequeña, avanzando hacia la izquierda.
+     *
+     * @param actual nodo desde el que comienza la búsqueda
+     * @return nodo con la clave menor o null si no hay nodos
+     */
     private NodoArbol obtenerNodoMenor(NodoArbol actual) {
         if (actual == null || actual.getIzquierdo() == null) {
             return actual;
@@ -324,6 +380,12 @@ public class ArbolBinarioBusqueda {
         return contarNodosRecursivo(raiz);
     }
 
+    /**
+     * Cuenta el nodo actual y todos sus descendientes.
+     *
+     * @param actual nodo desde el que se realiza el conteo
+     * @return cantidad de nodos encontrados
+     */
     private int contarNodosRecursivo(NodoArbol actual) {
         if (actual == null) {
             return 0;
@@ -362,6 +424,14 @@ public class ArbolBinarioBusqueda {
                 + contarRamaDesdeNodo(actual.getDerecho(), false);
     }
 
+    /**
+     * Cuenta los nodos internos de una rama, sin contar las hojas.
+     * También excluye la raíz general cuando corresponde.
+     *
+     * @param actual nodo desde el que se realiza el conteo
+     * @param esRaizGeneral indica si el nodo actual es la raíz del árbol
+     * @return cantidad de nodos internos encontrados
+     */
     private int contarRamaRecursivo(NodoArbol actual, boolean esRaiz) {
         if (actual == null) {
             return 0;
@@ -387,6 +457,13 @@ public class ArbolBinarioBusqueda {
         return buscarPadreRecursivo(raiz, clave);
     }
 
+    /**
+     * Busca el padre de un producto. Comprueba ambas ramas y utiliza la clave para decidir
+     * hacia dónde continuar.
+     *
+     * @param clave clave del producto del que se busca el padre
+     * @return nodo padre o null si no existe o es la raíz
+     */
     private NodoArbol buscarPadreRecursivo(NodoArbol actual, String clave) {
         if (actual == null) {
             return null;
@@ -437,12 +514,23 @@ public class ArbolBinarioBusqueda {
         }
     }
 
+    /**
+     * Imprime tabulaciones para mostrar la forma del árbol en consola.
+     *
+     * @param espacios cantidad de tabulaciones que se imprimirán
+     */
     private void imprimirEspacios(int espacios) {
         for (int i = 0; i < espacios; i++) {
             System.out.print("\t");
         }
     }
 
+    /**
+     * Comprueba que la clave tenga exactamente seis dígitos numéricos.
+     *
+     * @param clave clave que se desea validar
+     * @return true si la clave es válida o false en caso contrario
+     */
     private boolean claveValida(String clave) {
         if (clave == null || clave.length() != 6) {
             return false;
